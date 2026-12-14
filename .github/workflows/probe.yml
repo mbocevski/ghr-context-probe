@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   show:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Dump workflow identity contexts
         run: |
@@ -19,3 +19,4 @@ jobs:
           printf 'head_ref=%s\n' "$GITHUB_HEAD_REF"
           printf 'base_ref=%s\n' "$GITHUB_BASE_REF"
           printf 'event_name=%s\n' "$GITHUB_EVENT_NAME"
+          printf 'runner_name=%s\n' "$RUNNER_NAME"
