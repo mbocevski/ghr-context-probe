@@ -1,0 +1,21 @@
+name: probe
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump workflow identity contexts
+        run: |
+          printf 'ref=%s\n' "$GITHUB_REF"
+          printf 'workflow_ref=%s\n' "$GITHUB_WORKFLOW_REF"
+          printf 'workflow_sha=%s\n' "$GITHUB_WORKFLOW_SHA"
+          printf 'job=%s\n' "$GITHUB_JOB"
+          printf 'sha=%s\n' "$GITHUB_SHA"
+          printf 'workflow=%s\n' "$GITHUB_WORKFLOW"
+          printf 'head_ref=%s\n' "$GITHUB_HEAD_REF"
+          printf 'base_ref=%s\n' "$GITHUB_BASE_REF"
+          printf 'event_name=%s\n' "$GITHUB_EVENT_NAME"
